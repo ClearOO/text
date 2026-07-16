@@ -1,0 +1,321 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0a0a0f;
+    color: #e2e8f0;
+    font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* 自定义滚动条 */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0a0f;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1e1e2a;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2e2e3a;
+  }
+
+  /* 选中文字颜色 */
+  ::selection {
+    background: rgba(34, 211, 238, 0.3);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply relative rounded-2xl border border-surface-border bg-surface-card/60 backdrop-blur-xl;
+  }
+
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.06), transparent 40%, transparent 60%, rgba(255,255,255,0.04));
+    mask: linear-gradient(#fff, #fff) content-box, linear-gradient(#fff, #fff);
+    mask-composite: exclude;
+    -webkit-mask-composite: xor;
+    pointer-events: none;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent;
+  }
+
+  .section-container {
+    @apply mx-auto max-w-[1700px] px-8 md:px-16 lg:px-24;
+  }
+
+  .glow-line {
+    position: relative;
+  }
+
+  .glow-line::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(34,211,238,0.4), transparent);
+  }
+}
+
+/* ==============================================
+   打印 PDF 样式
+   ============================================== */
+@media print {
+  /* 底色重置 */
+  body {
+    background: #fff !important;
+    color: #1a1a1a !important;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* 隐藏所有非内容元素 */
+  header,
+  nav,
+  .plasma-wave-container,
+  canvas,
+  [class*="blur-"],
+  [class*="opacity-[0.0"] {
+    display: none !important;
+  }
+
+  /* 隐藏装饰光斑 */
+  .pointer-events-none {
+    display: none !important;
+  }
+
+  /* 去掉固定定位 */
+  .fixed {
+    position: static !important;
+  }
+
+  /* 内容置顶 */
+  main.relative {
+    z-index: auto !important;
+  }
+
+  /* 分区间距压缩 */
+  section {
+    padding: 24px 0 !important;
+    min-height: auto !important;
+    page-break-inside: avoid;
+  }
+
+  /* Hero - 紧凑布局 */
+  #hero {
+    min-height: auto !important;
+    padding-top: 40px !important;
+    padding-bottom: 20px !important;
+    text-align: left !important;
+  }
+
+  #hero h1 {
+    font-size: 28px !important;
+    color: #111 !important;
+    margin-bottom: 8px !important;
+  }
+
+  #hero h1 .text-gradient {
+    background: none !important;
+    color: #2563eb !important;
+    -webkit-text-fill-color: #2563eb !important;
+  }
+
+  #hero p {
+    font-size: 13px !important;
+    color: #555 !important;
+    max-width: 100% !important;
+    margin-bottom: 12px !important;
+  }
+
+  /* 隐藏 Hero 按钮和滚动提示 */
+  #hero button,
+  #hero a[class*="rounded-full"] {
+    display: none !important;
+  }
+
+  /* About 卡片 */
+  .glass-card {
+    background: #fff !important;
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    border-radius: 8px !important;
+  }
+
+  .glass-card::before {
+    display: none !important;
+  }
+
+  /* 头像保持显示 */
+  #about img {
+    display: block !important;
+  }
+
+  #about h2,
+  #projects h2,
+  #skills h2,
+  #contact h2 {
+    font-size: 22px !important;
+    color: #111 !important;
+  }
+
+  #about h2 .text-gradient,
+  #projects h2 .text-gradient,
+  #skills h2 .text-gradient,
+  #contact h2 .text-gradient {
+    background: none !important;
+    color: #2563eb !important;
+    -webkit-text-fill-color: #2563eb !important;
+  }
+
+  /* 信息网格 */
+  #about .text-slate-400,
+  #about .text-slate-500 {
+    color: #444 !important;
+  }
+
+  #about .text-slate-300 {
+    color: #222 !important;
+  }
+
+  #about .text-slate-100 {
+    color: #111 !important;
+  }
+
+  /* Projects 卡片 */
+  #projects .glass-card {
+    break-inside: avoid;
+  }
+
+  #projects h3 {
+    font-size: 15px !important;
+    color: #111 !important;
+  }
+
+  #projects .text-slate-400 {
+    color: #555 !important;
+  }
+
+  /* Skills */
+  #skills [class*="from-cyan"] {
+    background: #2563eb !important;
+  }
+
+  #skills h3 {
+    color: #111 !important;
+  }
+
+  #skills .text-slate-400 {
+    color: #555 !important;
+  }
+
+  /* Contact */
+  #contact {
+    min-height: auto !important;
+    padding-bottom: 32px !important;
+  }
+
+  #contact form {
+    display: none !important;
+  }
+
+  #contact h2 {
+    margin-bottom: 12px !important;
+  }
+
+  /* 隐藏社交链接区域 */
+  #contact [class*="Social"] {
+    display: none !important;
+  }
+
+  /* 版权 */
+  #contact .text-slate-600 {
+    color: #999 !important;
+  }
+
+  /* 标签颜色 */
+  .text-cyan-400 {
+    color: #0891b2 !important;
+  }
+  .text-blue-400 {
+    color: #2563eb !important;
+  }
+  .text-purple-400 {
+    color: #7c3aed !important;
+  }
+
+  /* Badge 背景去除 */
+  [class*="bg-cyan-400/"],
+  [class*="bg-blue-400/"],
+  [class*="bg-purple-400/"] {
+    background: #f3f4f6 !important;
+  }
+
+  [class*="border-cyan-400/"],
+  [class*="border-blue-400/"],
+  [class*="border-purple-400/"] {
+    border-color: #ddd !important;
+  }
+
+  /* 去掉渐变分割线 */
+  [class*="bg-gradient-to-r"] {
+    background: #e5e5e5 !important;
+  }
+
+  /* 强制显示被 onError 隐藏的头像 */
+  #about img[style*="display: none"] {
+    display: block !important;
+  }
+
+  /* Section header 标签 */
+  .tracking-widest {
+    letter-spacing: 0.05em !important;
+  }
+
+  /* 页边距 */
+  @page {
+    margin: 16mm;
+    size: A4;
+  }
+
+  /* 避免卡片内部断页 */
+  .lg\:flex-row {
+    page-break-inside: avoid;
+  }
+
+  /* 网格改为单列或双列打印 */
+  #projects .grid-cols-1.lg\:grid-cols-3 {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 16px !important;
+  }
+}
